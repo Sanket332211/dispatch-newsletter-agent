@@ -6,6 +6,7 @@ from threading import Lock
 from uuid import uuid4
 
 from flask import Flask, abort, render_template, request, send_from_directory, session
+from limits import shared_budget
 from agent import GOAL, OUT, approve, run_newsletter_agent
 
 app = Flask(__name__)
@@ -34,7 +35,8 @@ def protect(response):
 @app.route("/", methods=["GET", "POST"])
 def home():
     goal = request.form.get("goal", GOAL)
-    engine = request.form.get("engine", "demo" if PUBLIC else "gemini")
+    configured = bool(os.getenv("GEMINI_API_KEY", "").strip())
+    engine = request.form.get("engine", "gemini" if configured or not PUBLIC else "demo")
     human = request.form.get("mode") == "human"
     token = request.form.get("token")
     result = error = downloads = None
@@ -61,9 +63,12 @@ def home():
                     result = approve(result, request.form["subject"], request.form.getlist("summary"))
                     del pending[token]
             else:
-                if PUBLIC and engine == "gemini" and not request.form.get("gemini_key", "").strip():
-                    raise ValueError("Supply your own Gemini key or select the offline demo.")
-                result = run_newsletter_agent(goal, human, engine, gemini_key=request.form.get("gemini_key", ""))
+                if PUBLIC and engine == "gemini":
+                    if not configured:
+                        raise ValueError("Gemini is not configured. Select publisher excerpts or offline demo.")
+                    shared_budget.start(owner)
+                key = "" if PUBLIC else request.form.get("gemini_key", "")
+                result = run_newsletter_agent(goal, human, engine, gemini_key=key)
                 if human:
                     token = uuid4().hex
                     with lock:
@@ -77,7 +82,7 @@ def home():
             "html": base64.b64encode(result["html"].encode()).decode(),
             "eml": base64.b64encode(result["mail_bytes"]).decode(),
         }
-    return render_template("index.html", public=PUBLIC, csrf=csrf, downloads=downloads, goal=goal, engine=engine, human=human,
+    return render_template("index.html", public=PUBLIC, configured=configured, csrf=csrf, downloads=downloads, goal=goal, engine=engine, human=human,
                            token=token, result=result, error=error)
 
 

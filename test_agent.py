@@ -133,7 +133,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertTrue(agent.source_issues([pair]))
 
     def test_public_demo_isolation(self):
-        with patch.object(app, "PUBLIC", True), patch.dict(agent.os.environ, DISPATCH_PUBLIC="1"):
+        with patch.object(app, "PUBLIC", True), patch.dict(agent.os.environ, DISPATCH_PUBLIC="1", GEMINI_API_KEY=""):
             c = app.app.test_client()
             other = app.app.test_client()
             def form_token(client):
@@ -151,4 +151,50 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn(b"data:text/html;base64,", result.data)
             self.assertFalse(self.folder.exists())
             self.assertEqual(c.get("/outbox/weekly.html").status_code, 404)
-            self.assertIn(b"Supply your own", c.post("/", data=dict(engine="gemini", csrf=csrf)).data)
+            self.assertIn(b"Gemini is not configured", c.post("/", data=dict(engine="gemini", csrf=csrf)).data)
+
+    def test_budget(self):
+        from limits import Budget
+        budget = Budget()
+        with patch("limits.monotonic", return_value=0):
+            budget.start("first")
+            budget.start("first")
+            with self.assertRaises(ValueError):
+                budget.start("first")
+            for i in range(4):
+                budget.start(str(i))
+            with self.assertRaises(ValueError):
+                budget.start("other")
+            for _ in range(30):
+                budget.consume()
+            with self.assertRaises(ValueError):
+                budget.consume()
+        with patch("limits.monotonic", return_value=86401):
+            budget.consume()
+            budget.start("first")
+
+    def test_server_key_only(self):
+        with patch.object(app, "PUBLIC", True), patch.dict(agent.os.environ, GEMINI_API_KEY="server-test"), patch.object(
+                app, "run_newsletter_agent", side_effect=ValueError("Test stop")) as run, patch.object(
+                app.shared_budget, "start") as start:
+            client = app.app.test_client()
+            page = client.get("/")
+            self.assertNotIn(b"server-test", page.data)
+            self.assertNotIn(b'name="gemini_key"', page.data)
+            token = BeautifulSoup(page.data, "html.parser").select_one("[name=csrf]")["value"]
+            client.post("/", data=dict(csrf=token, gemini_key="ignore-this"))
+            start.assert_called_once()
+            run.assert_called_once_with(agent.GOAL, False, "gemini", gemini_key="")
+
+    def test_community_story(self):
+        from research import hacker_news
+        with patch("research.requests.get") as get:
+            get.return_value.json.return_value = {"hits":[
+                {"objectID":"123", "title":"AI agents", "story_text":"<p>Testing agents.</p>" * 8,
+                 "url":"http://localhost", "created_at":"2026-12-18T00:00:00Z"},
+                {"objectID":"124", "title":"No supporting text"}]}
+            rows, warning = hacker_news()
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["url"], "https://news.ycombinator.com/item?id=123")
+            self.assertNotIn("<p>", rows[0]["excerpt"])
+            self.assertFalse(warning)

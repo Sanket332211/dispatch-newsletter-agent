@@ -36,9 +36,12 @@ iframe{border:0;width:100%;height:760px;margin-top:15px}a{font-size:13px;padding
 <option value="{{key}}" {{'selected' if engine==key}}>{{title}}</option>{% endfor %}</select>
 <p id="hint"></p>
 <div id="gemini-options" hidden>
+{% if public %}
+<p>{{ "Gemini is connected. No key needed. Up to two issues per session per hour, subject to shared availability." if configured else "Gemini setup is pending. Try publisher excerpts for live research." }}</p>
+{% else %}
 <label for="gemini-key">Gemini API key</label>
 <input type="password" name="gemini_key" id="gemini-key" maxlength="512" autocomplete="off" disabled placeholder="Paste your Gemini API key here">
-<p>{% if public %}Optional. Your key passes through this server to Google for one issue. For a key-free run choose the offline demo or publisher excerpts.{% else %}Used for this issue only. Leave blank if GEMINI_API_KEY is configured.{% endif %}</p>
+<p>Used for this issue only. Leave blank if GEMINI_API_KEY is configured.</p>{% endif %}
 </div>
 <b>Delivery mode</b><div class="switch">
 <label><input type="radio" name="mode" value="auto" {{'checked' if not human}}> Fully autonomous</label>
@@ -78,7 +81,7 @@ iframe{border:0;width:100%;height:760px;margin-top:15px}a{font-size:13px;padding
 <path d="M60 106L180 180 300 106V226H60Z" fill="#58a58c"/><path d="M60 226L180 152 300 226Z" fill="#8ac4a2"/>
 <path d="M300 23Q302 47 324 49Q302 51 300 75Q298 51 276 49Q298 47 300 23Z" fill="#f8a26d"/>
 </g></svg></div>
-<h2>Your next issue will appear here.</h2><p>Enter your Gemini key to write a fresh issue from live feeds, or try the offline demo. Choose human review to edit each summary before saving.</p></section>
+<h2>Your next issue will appear here.</h2><p>Explore publisher news, Hacker News discussions and arXiv preprints, or try the offline demo. Choose human review to edit each summary before saving.</p></section>
 {% endif %}</div></div></main>
 <script>
 const engine=document.querySelector('#engine');
@@ -86,12 +89,11 @@ function hint(){
 const active=engine.value==='gemini';
 const key=document.querySelector('#gemini-key');
 document.querySelector('#gemini-options').hidden=!active;
-key.disabled=!active;
-if(!active)key.value='';
+if(key){key.disabled=!active;if(!active)key.value='';}
 document.querySelector('#hint').textContent={
 demo:'Uses eight archived stories and prepared summaries. No key required.',
 live:'Selects excerpts from current feeds without a language model.',
-gemini:'Gemini plans, writes and reviews the issue using live RSS excerpts. API charges may apply.',
+gemini:'Gemini plans, writes and reviews the issue using live RSS excerpts. Shared limits apply on the public site.',
 }[engine.value]}
 engine.onchange=hint;hint();
 document.querySelectorAll('form').forEach(f=>f.onsubmit=()=>{let b=f.querySelector('button');b.disabled=true;b.textContent='Working…'})
