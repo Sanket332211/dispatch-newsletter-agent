@@ -136,14 +136,19 @@ class WorkflowTests(unittest.TestCase):
         with patch.object(app, "PUBLIC", True), patch.dict(agent.os.environ, DISPATCH_PUBLIC="1"):
             c = app.app.test_client()
             other = app.app.test_client()
-            page = c.post("/", data=dict(mode="human"))
+            def form_token(client):
+                soup = BeautifulSoup(client.get("/").data, "html.parser")
+                return soup.select_one("[name=csrf]")["value"]
+            csrf = form_token(c)
+            self.assertEqual(c.post("/", data={"mode":"human"}).status_code, 403)
+            page = c.post("/", data=dict(mode="human", csrf=csrf), headers={"Origin":"null"})
             soup = BeautifulSoup(page.data, "html.parser")
             form = dict(token=soup.select_one("[name=token]")["value"], subject="Reviewed digest",
                         summary=[x.text for x in soup.select("[name=summary]")])
-            self.assertIn(b"expired", other.post("/", data=form).data)
-            result = c.post("/", data=form)
+            self.assertIn(b"expired", other.post("/", data=dict(form, csrf=form_token(other))).data)
+            result = c.post("/", data=dict(form, csrf=csrf))
             self.assertIn(b"data:message/rfc822;base64,", result.data)
             self.assertIn(b"data:text/html;base64,", result.data)
             self.assertFalse(self.folder.exists())
             self.assertEqual(c.get("/outbox/weekly.html").status_code, 404)
-            self.assertIn(b"Supply your own", c.post("/", data=dict(engine="gemini")).data)
+            self.assertIn(b"Supply your own", c.post("/", data=dict(engine="gemini", csrf=csrf)).data)

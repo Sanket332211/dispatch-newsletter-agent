@@ -2,7 +2,9 @@
 
 A single LangGraph agent turns an English brief into a weekly digest of 5–7 AI agent stories. The Flask studio shows the run history, source links, email preview and downloads. Delivery is simulated. There is no SMTP client or subscriber database.
 
-## Hosted demo
+## [Open the hosted demo](https://dispatch-newsletter-agent.onrender.com/)
+
+Allow about a minute for the free instance to wake after inactivity.
 
 The public build opens in offline demo mode. Select **Generate issue** to see a full run without a key. For current headlines, choose **Live feeds · Publisher excerpts**. The Gemini option requires your own key, which passes through the app to Google. The deployment includes no shared key. Downloads are generated in memory and drafts are scoped to a browser session.
 

@@ -27,7 +27,7 @@ iframe{border:0;width:100%;height:760px;margin-top:15px}a{font-size:13px;padding
 <main><div class="tag">EDITORIAL WORKSPACE &nbsp; / &nbsp; AI AGENTS</div><h1>Newsletter studio</h1>
 {% if error %}<div role="alert" class="error">{{error}}</div>{% endif %}
 <div class="grid"><div>
-<section><form method="post">
+<section><form method="post">{% if public %}<input type="hidden" name="csrf" value="{{csrf}}">{% endif %}
 <h2>Issue settings</h2>
 <label for="goal">Newsletter goal</label><textarea id="goal" name="goal" rows="4" maxlength="600" required>{{goal}}</textarea>
 <label for="engine">Research &amp; writing</label>
@@ -51,7 +51,7 @@ iframe{border:0;width:100%;height:760px;margin-top:15px}a{font-size:13px;padding
 {% if result %}
 {% if result.status=='pending' %}
 <section><h2>Review before delivery</h2><p>Edit the copy below. The preview shows the original draft until approval.</p>
-<form method="post"><input type="hidden" name="token" value="{{token}}">
+<form method="post">{% if public %}<input type="hidden" name="csrf" value="{{csrf}}">{% endif %}<input type="hidden" name="token" value="{{token}}">
 <label>Subject<input required name="subject" maxlength="100" value="{{result.draft.subject}}"></label>
 {% for item in result.draft['items'] %}<label>{{loop.index}}. {{result.candidates[item.id].title}}<textarea required name="summary" rows="4" minlength="30" maxlength="420">{{item.summary}}</textarea></label>
 {% set story = result.candidates[item.id] %}

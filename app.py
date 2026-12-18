@@ -1,5 +1,6 @@
 import base64
 import os
+from secrets import compare_digest
 from time import monotonic
 from threading import Lock
 from uuid import uuid4
@@ -38,9 +39,15 @@ def home():
     token = request.form.get("token")
     result = error = downloads = None
     owner = session.setdefault("owner", uuid4().hex)
+    csrf = session.setdefault("csrf", uuid4().hex)
     if request.method == "POST":
-        expected = "https://" + request.host if PUBLIC else request.host_url.rstrip("/")
-        if request.headers.get("Origin", expected) != expected:
+        # Bind public submissions to the session that loaded the form.
+        if PUBLIC:
+            supplied = request.form.get("csrf", "")
+            if not supplied.isascii() or not compare_digest(csrf, supplied):
+                return render_template("index.html", public=True, csrf=csrf, goal=GOAL,
+                                       engine="demo", error="Session expired. Please generate again."), 403
+        elif request.headers.get("Origin", request.host_url.rstrip("/")) != request.host_url.rstrip("/"):
             abort(403)
         try:
             if token:
@@ -70,7 +77,7 @@ def home():
             "html": base64.b64encode(result["html"].encode()).decode(),
             "eml": base64.b64encode(result["mail_bytes"]).decode(),
         }
-    return render_template("index.html", public=PUBLIC, downloads=downloads, goal=goal, engine=engine, human=human,
+    return render_template("index.html", public=PUBLIC, csrf=csrf, downloads=downloads, goal=goal, engine=engine, human=human,
                            token=token, result=result, error=error)
 
 
