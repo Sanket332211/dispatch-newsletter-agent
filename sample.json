@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
+    "source": "TechCrunch",
+    "date": "2026-12-16",
+    "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+    "note": "Cyera raised $1 billion at a $20 billion valuation. Its platform lets companies monitor what agents do and decide which actions to approve."
+  },
+  {
+    "title": "A new kind of cyberattack is targeting coding agents",
+    "source": "TechCrunch",
+    "date": "2026-12-15",
+    "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+    "note": "Attackers are changing configuration files that coding agents read at the start of each session. The same change can influence the agent again the next time it starts."
+  },
+  {
+    "title": "AI agents are running into a busywork problem",
+    "source": "TechCrunch",
+    "date": "2026-12-15",
+    "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+    "note": "Teams can see swarms of agents working in parallel but still struggle to measure what they finish. The gap makes activity a poor proxy for progress."
+  },
+  {
+    "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
+    "source": "Google Cloud",
+    "date": "2026-12-15",
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+    "note": "Google introduced an extensions catalog in Agents CLI v1.15.0. It gives teams using LangGraph and the Claude Agent SDK a way to share deployment tooling across frameworks."
+  },
+  {
+    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+    "source": "OpenAI",
+    "date": "2026-12-14",
+    "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+    "note": "At CodeRabbit, designer Isabella Wang used Codex to take an animation into production. OpenAI traces her path from opening a first pull request to shipping the feature."
+  },
+  {
+    "title": "How teams across MIXI build software with Codex",
+    "source": "OpenAI",
+    "date": "2026-12-14",
+    "url": "https://openai.com/business/customer-stories/mixi-codex",
+    "note": "MIXI uses Codex to test mobile games. In a separate trial, an employee with no coding experience connected a robot to a sensor in about a week."
+  },
+  {
+    "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+    "source": "OpenAI",
+    "date": "2026-12-14",
+    "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+    "note": "Ollive AI uses the Decisions API to flag possible policy violations and Codex to test fixes as it develops insurance for AI liability."
+  },
+  {
+    "title": "How Pyl.Tech automated its project delivery governance with the Gemini agent",
+    "source": "Google Cloud",
+    "date": "2026-12-14",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/",
+    "note": "Google Cloud reports that Pyl.Tech caught budget and scope changes earlier with Gemini. Its engineering director estimates that automated delivery tracking saved eight hours a week."
+  }
+]

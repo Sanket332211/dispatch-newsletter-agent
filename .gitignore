@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+outbox/
+.env
+capture.json
+.env.*
+live-check.json
+*.log
+*.pem
+*.key

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch · Newsletter studio</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#143932;font:15px/1.5 system-ui;margin:0}
+header{background:#103c36;color:white}nav,main{width:min(1150px,93%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{height:74px}strong{font:bold 27px Georgia}strong span{color:#d5f780}
+small,.tag{font:bold 12px monospace;letter-spacing:1px}.tag{color:#08735d}
+nav small{color:#d5f780}main{padding:38px 0}h1{font:normal clamp(36px,5vw,54px) Georgia;letter-spacing:-2px;margin:5px 0 28px}
+.grid{display:grid;grid-template-columns: minmax(320px,2fr) 3fr;gap:24px;align-items:start}
+section,aside{border:1px solid #d9ded4;background:white;border-radius:18px;padding:26px;margin-bottom:18px}
+aside{background:#e8eee4}h2{font-size:19px;margin:0 0 18px}label,b{display:block;font-weight:600;font-size:14px;margin:18px 0 7px}
+textarea,input,select,button,a{border-radius:9px;padding:12px;font:inherit;color:inherit}
+textarea,input,select{width:100%;border:1px solid #becdc6;background:#fafbf9;resize:vertical}
+button,a{background:#10594c;color:white;cursor:pointer;border:0;text-decoration:none;font-weight:600}
+button{width:100%;margin-top:20px}button:hover,a:hover{background:#103c36}button:disabled{opacity:.65}
+p,li{font-size:14px;color:#53675e}li{margin-bottom:8px}ol{padding-left:20px}
+.switch{display:flex;gap:6px}.switch label{flex:1;margin:0;padding:12px 4px;border:1px solid #ced6cb;text-align:center;border-radius:9px;cursor:pointer}
+.switch label:has(:checked){background:#ddf4cf;border-color:#52865e}input[type=radio]{width:auto;accent-color:#10594c}
+iframe{border:0;width:100%;height:760px;margin-top:15px}a{font-size:13px;padding:8px 14px}
+.error{background:#ffe6dd;padding:16px;border-radius:12px;margin-bottom:18px}
+.art{display:grid;place-items:center;background:#e7eee5;border-radius:12px;margin:22px 0;padding:45px 0}
+@media(max-width:780px){.grid{display:block}section,aside{padding:18px}nav small{letter-spacing:0}}
+</style></head>
+<body><header><nav><strong><span>◆</span> Dispatch</strong><small>● SIMULATED DELIVERY</small></nav></header>
+<main><div class="tag">EDITORIAL WORKSPACE &nbsp; / &nbsp; AI AGENTS</div><h1>Newsletter studio</h1>
+{% if error %}<div role="alert" class="error">{{error}}</div>{% endif %}
+<div class="grid"><div>
+<section><form method="post">
+<h2>Issue settings</h2>
+<label for="goal">Newsletter goal</label><textarea id="goal" name="goal" rows="4" maxlength="600" required>{{goal}}</textarea>
+<label for="engine">Research &amp; writing</label>
+<select name="engine" id="engine">
+{% for key,title in [('gemini','Live feeds · Gemini'),('live','Live feeds · Publisher excerpts'),('demo','Offline demo · 17 Dec 2026')] %}
+<option value="{{key}}" {{'selected' if engine==key}}>{{title}}</option>{% endfor %}</select>
+<p id="hint"></p>
+<div id="gemini-options" hidden>
+<label for="gemini-key">Gemini API key</label>
+<input type="password" name="gemini_key" id="gemini-key" maxlength="512" autocomplete="off" disabled placeholder="Paste your Gemini API key here">
+<p>{% if public %}Optional. Your key passes through this server to Google for one issue. For a key-free run choose the offline demo or publisher excerpts.{% else %}Used for this issue only. Leave blank if GEMINI_API_KEY is configured.{% endif %}</p>
+</div>
+<b>Delivery mode</b><div class="switch">
+<label><input type="radio" name="mode" value="auto" {{'checked' if not human}}> Fully autonomous</label>
+<label><input type="radio" name="mode" value="human" {{'checked' if human}}> Human review</label></div>
+<button>Generate issue &nbsp; →</button>
+</form></section>
+<aside><h2>{{'Run history' if result else 'How it works'}}</h2>
+<ol>{% for line in (result.log if result else ['Plan the issue around your goal.','Rank timely stories and remove duplicates.','Prepare five to seven linked summaries.','Review the draft and resolve issues.','Prepare HTML and email downloads, after approval if selected.']) %}<li>{{line}}</li>{% endfor %}</ol></aside>
+</div><div>
+{% if result %}
+{% if result.status=='pending' %}
+<section><h2>Review before delivery</h2><p>Edit the copy below. The preview shows the original draft until approval.</p>
+<form method="post"><input type="hidden" name="token" value="{{token}}">
+<label>Subject<input required name="subject" maxlength="100" value="{{result.draft.subject}}"></label>
+{% for item in result.draft['items'] %}<label>{{loop.index}}. {{result.candidates[item.id].title}}<textarea required name="summary" rows="4" minlength="30" maxlength="420">{{item.summary}}</textarea></label>
+{% set story = result.candidates[item.id] %}
+<details><summary>Check source · {{ story.source }} · {{ story.date }}</summary>
+<p>{{story.excerpt or story.note}}</p>
+<p><a href="{{story.url}}" target="_blank" rel="noopener noreferrer">Open article ↗</a></p></details>
+{% endfor %}
+<button>Approve &amp; export</button></form></section>
+{% endif %}
+<section><div class="row"><span class="tag">{{'READY TO DOWNLOAD' if downloads else 'SAVED LOCALLY' if result.file else 'DRAFT PREVIEW'}}</span>
+{% if downloads %}<div><a download="weekly.html" href="data:text/html;base64,{{downloads.html}}">↓ HTML</a> <a download="weekly.eml" href="data:message/rfc822;base64,{{downloads.eml}}">↓ Email</a></div>
+{% elif result.file %}<div><a href="/outbox/{{result.file}}.html">↓ HTML</a> <a href="/outbox/{{result.file}}.eml">↓ Email</a></div>{% endif %}</div>
+<b>{{result.draft.subject}}</b>
+<iframe sandbox="allow-popups allow-popups-to-escape-sandbox" title="Issue preview" srcdoc="{{result.html|forceescape}}"></iframe></section>
+{% else %}
+<section><div class="row"><span class="tag">ISSUE PREVIEW</span><small>AWAITING GOAL</small></div>
+<div class="art"><svg viewBox="0 0 360 245" width="85%" aria-hidden="true">
+<circle cx="180" cy="120" r="114" fill="#d5f780"/>
+<g stroke="#163d36" stroke-width="3" stroke-linejoin="round">
+<path d="M60 106L180 23 300 106V226H60Z" fill="#24715e"/>
+<g transform="rotate(-7 180 120)"><rect x="95" y="26" width="174" height="174" rx="5" fill="white"/>
+<path d="M114 52H213M114 67H247M114 87H248M171 103H248M171 115H235M171 127H245M114 144H247"/>
+<rect x="114" y="102" width="44" height="27" fill="#f8a26d"/></g>
+<path d="M60 106L180 180 300 106V226H60Z" fill="#58a58c"/><path d="M60 226L180 152 300 226Z" fill="#8ac4a2"/>
+<path d="M300 23Q302 47 324 49Q302 51 300 75Q298 51 276 49Q298 47 300 23Z" fill="#f8a26d"/>
+</g></svg></div>
+<h2>Your next issue will appear here.</h2><p>Enter your Gemini key to write a fresh issue from live feeds, or try the offline demo. Choose human review to edit each summary before saving.</p></section>
+{% endif %}</div></div></main>
+<script>
+const engine=document.querySelector('#engine');
+function hint(){
+const active=engine.value==='gemini';
+const key=document.querySelector('#gemini-key');
+document.querySelector('#gemini-options').hidden=!active;
+key.disabled=!active;
+if(!active)key.value='';
+document.querySelector('#hint').textContent={
+demo:'Uses eight archived stories and prepared summaries. No key required.',
+live:'Selects excerpts from current feeds without a language model.',
+gemini:'Gemini plans, writes and reviews the issue using live RSS excerpts. API charges may apply.',
+}[engine.value]}
+engine.onchange=hint;hint();
+document.querySelectorAll('form').forEach(f=>f.onsubmit=()=>{let b=f.querySelector('button');b.disabled=true;b.textContent='Working…'})
+</script></body></html>

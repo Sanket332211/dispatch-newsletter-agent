@@ -1,0 +1,150 @@
+Subject: AI agents at work | From mobile game tests to factory equipment
+From: Dispatch <editor@example.invalid>
+To: subscribers@example.invalid
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============1573288667879716291=="
+
+--===============1573288667879716291==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+MIXI uses Codex to test mobile games and build internal tools. In one trial, =
+an employee with no coding experience connected a robot to a sensor in about =
+a week.
+https://openai.com/business/customer-stories/mixi-codex
+
+Pocket says it has sold 600,000 devices and is preparing an agent to automate=
+ work. TechCrunch reports that software already accounts for 30% to 40% of re=
+venue.
+https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-=
+preps-to-launch-an-agent-for-work-automation/
+
+Arm, Anthropic and Janelia are extending the Model Hardware Standard so agent=
+s can find and control equipment from different manufacturers. The partners p=
+lan an open-source release in the first half of 2027.
+https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-=
+robotics-and-industry/
+
+Google Cloud added a catalog of templates and hooks to Agents CLI. Teams usin=
+g LangGraph or the Claude Agent SDK can now pin their own framework templates=
+ while sharing one command-line tool.
+https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-c=
+laude-agent-sdk-agents-with-agents-cli/
+
+CodeRabbit designer Isabella Wang used Codex to ship an animation. OpenAI fol=
+lows her progress from opening her first pull request to putting a design int=
+o production.
+https://openai.com/business/customer-stories/coderabbit-design-production-cod=
+ex
+
+Pyl.Tech used a Gemini agent to flag budget drift and changes in project scop=
+e. The company estimates that catching those changes early protected 6% of pr=
+oject margin in the first three weeks.
+https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automa=
+ted-its-project-delivery-governance-with-the-gemini-agent/
+
+--===============1573288667879716291==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!doctype html>
+<html lang=3D"en"><head><meta charset=3D"utf-8"><meta name=3D"viewport" conte=
+nt=3D"width=3Ddevice-width"><title>AI agents at work | From mobile game tests=
+ to factory equipment</title></head>
+<body style=3D"background:#f3f2ed;margin:0;color:#172e2b;font:16px/1.6 Arial,=
+sans-serif">
+<main style=3D"max-width:640px;margin:auto;background:white;padding:5%">
+<div style=3D"font:bold 12px monospace;letter-spacing:2px;color:#087564">=E2=
+=97=86 DISPATCH &nbsp; / &nbsp; 2026-12-18</div>
+<h1 style=3D"font: bold 44px/1.05 Georgia;margin:22px 0 10px">The Agent Weekl=
+y</h1>
+<div style=3D"font:13px Arial;color:#526963;padding-bottom:24px">6 stories =
+=C2=B7 AI agents =C2=B7 Editor reviewed</div>
+
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">01 &nbsp; OPENAI &nbsp;=
+ / &nbsp; 2026-12-14</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">How teams across MIXI=
+ build software with Codex</h2>
+<p style=3D"margin:8px 0;color:#354744">MIXI uses Codex to test mobile games =
+and build internal tools. In one trial, an employee with no coding experience=
+ connected a robot to a sensor in about a week.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://openai.com/business/customer-stor=
+ies/mixi-codex">Read at OpenAI =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">02 &nbsp; TECHCRUNCH &n=
+bsp; / &nbsp; 2026-12-17</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">Pocket says it has so=
+ld 600k devices as it preps to launch an agent for work automation</h2>
+<p style=3D"margin:8px 0;color:#354744">Pocket says it has sold 600,000 devic=
+es and is preparing an agent to automate work. TechCrunch reports that softwa=
+re already accounts for 30% to 40% of revenue.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://techcrunch.com/2026/12/17/pocket-=
+says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automat=
+ion/">Read at TechCrunch =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">03 &nbsp; THE DECODER &=
+nbsp; / &nbsp; 2026-12-17</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">Arm and Anthropic wan=
+t one standard for AI agents in robotics and industry</h2>
+<p style=3D"margin:8px 0;color:#354744">Arm, Anthropic and Janelia are extend=
+ing the Model Hardware Standard so agents can find and control equipment from=
+ different manufacturers. The partners plan an open-source release in the fir=
+st half of 2027.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://the-decoder.com/arm-and-anthropic=
+-want-one-standard-for-ai-agents-in-robotics-and-industry/">Read at The Decod=
+er =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">04 &nbsp; GOOGLE CLOUD =
+&nbsp; / &nbsp; 2026-12-15</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">Running LangGraph, Cl=
+aude Agent SDK, and custom hooks with Agents CLI</h2>
+<p style=3D"margin:8px 0;color:#354744">Google Cloud added a catalog of templ=
+ates and hooks to Agents CLI. Teams using LangGraph or the Claude Agent SDK c=
+an now pin their own framework templates while sharing one command-line tool.=
+</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://cloud.google.com/blog/topics/deve=
+lopers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/">=
+Read at Google Cloud =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">05 &nbsp; OPENAI &nbsp;=
+ / &nbsp; 2026-12-14</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">At CodeRabbit, a desi=
+gner turns ideas into software with Codex</h2>
+<p style=3D"margin:8px 0;color:#354744">CodeRabbit designer Isabella Wang use=
+d Codex to ship an animation. OpenAI follows her progress from opening her fi=
+rst pull request to putting a design into production.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://openai.com/business/customer-stor=
+ies/coderabbit-design-production-codex">Read at OpenAI =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">06 &nbsp; GOOGLE CLOUD =
+&nbsp; / &nbsp; 2026-12-14</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">How Pyl.Tech automate=
+d its project delivery governance with the Gemini agent</h2>
+<p style=3D"margin:8px 0;color:#354744">Pyl.Tech used a Gemini agent to flag =
+budget drift and changes in project scope. The company estimates that catchin=
+g those changes early protected 6% of project margin in the first three weeks=
+.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://cloud.google.com/blog/products/ai=
+-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-=
+the-gemini-agent/">Read at Google Cloud =E2=86=97</a>
+</article>
+<footer style=3D"border-top:3px solid #163c35;padding-top:18px;font-size:12px=
+">DISPATCH &nbsp; / &nbsp; Simulated newsletter =C2=B7 No email was sent</foo=
+ter>
+</main></body></html>
+
+--===============1573288667879716291==--

@@ -1,0 +1,143 @@
+Subject: AI agents this week | 2026-12-17
+From: Dispatch <editor@example.invalid>
+To: subscribers@example.invalid
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============4487220604618185495=="
+
+--===============4487220604618185495==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+MIXI uses Codex to test mobile games. In a separate trial, an employee with n=
+o coding experience connected a robot to a sensor in about a week.
+https://openai.com/business/customer-stories/mixi-codex
+
+Cyera raised $1 billion at a $20 billion valuation. Its platform lets compani=
+es monitor what agents do and decide which actions to approve.
+https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-ag=
+ent-safety-raises-1b/
+
+Google introduced an extensions catalog in Agents CLI v1.15.0. It gives teams=
+ using LangGraph and the Claude Agent SDK a way to share deployment tooling a=
+cross frameworks.
+https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-c=
+laude-agent-sdk-agents-with-agents-cli/
+
+Ollive AI uses the Decisions API to flag possible policy violations and Codex=
+ to test fixes as it develops insurance for AI liability.
+https://openai.com/business/customer-stories/ollive-ai-decisions-api
+
+Attackers are changing configuration files that coding agents read at the sta=
+rt of each session. The same change can influence the agent again the next ti=
+me it starts.
+https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-codi=
+ng-agents/
+
+Google Cloud reports that Pyl.Tech caught budget and scope changes earlier wi=
+th Gemini. Its engineering director estimates that automated delivery trackin=
+g saved eight hours a week.
+https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automa=
+ted-its-project-delivery-governance-with-the-gemini-agent/
+
+--===============4487220604618185495==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!doctype html>
+<html lang=3D"en"><head><meta charset=3D"utf-8"><meta name=3D"viewport" conte=
+nt=3D"width=3Ddevice-width"><title>AI agents this week | 2026-12-17</title></=
+head>
+<body style=3D"background:#f3f2ed;margin:0;color:#172e2b;font:16px/1.6 Arial,=
+sans-serif">
+<main style=3D"max-width:640px;margin:auto;background:white;padding:5%">
+<div style=3D"font:bold 12px monospace;letter-spacing:2px;color:#087564">=E2=
+=97=86 DISPATCH &nbsp; / &nbsp; 2026-12-17</div>
+<h1 style=3D"font: bold 44px/1.05 Georgia;margin:22px 0 10px">The Agent Weekl=
+y</h1>
+<div style=3D"font:13px Arial;color:#526963;padding-bottom:24px">6 stories =
+=C2=B7 AI agents =C2=B7 Sample edition</div>
+
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">01 &nbsp; OPENAI &nbsp;=
+ / &nbsp; 2026-12-14</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">How teams across MIXI=
+ build software with Codex</h2>
+<p style=3D"margin:8px 0;color:#354744">MIXI uses Codex to test mobile games.=
+ In a separate trial, an employee with no coding experience connected a robot=
+ to a sensor in about a week.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://openai.com/business/customer-stor=
+ies/mixi-codex">Read at OpenAI =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">02 &nbsp; TECHCRUNCH &n=
+bsp; / &nbsp; 2026-12-16</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">Cyera, a cybersecurit=
+y startup focused on agent safety, raises $1B</h2>
+<p style=3D"margin:8px 0;color:#354744">Cyera raised $1 billion at a $20 bill=
+ion valuation. Its platform lets companies monitor what agents do and decide =
+which actions to approve.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://techcrunch.com/2026/12/16/cyera-a=
+-cybersecurity-startup-focused-on-agent-safety-raises-1b/">Read at TechCrunch=
+ =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">03 &nbsp; GOOGLE CLOUD =
+&nbsp; / &nbsp; 2026-12-15</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">Running LangGraph, Cl=
+aude Agent SDK, and custom hooks with Agents CLI</h2>
+<p style=3D"margin:8px 0;color:#354744">Google introduced an extensions catal=
+og in Agents CLI v1.15.0. It gives teams using LangGraph and the Claude Agent=
+ SDK a way to share deployment tooling across frameworks.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://cloud.google.com/blog/topics/deve=
+lopers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/">=
+Read at Google Cloud =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">04 &nbsp; OPENAI &nbsp;=
+ / &nbsp; 2026-12-14</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">Ollive AI keeps agent=
+s in check with the Decisions API and Codex</h2>
+<p style=3D"margin:8px 0;color:#354744">Ollive AI uses the Decisions API to f=
+lag possible policy violations and Codex to test fixes as it develops insuran=
+ce for AI liability.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://openai.com/business/customer-stor=
+ies/ollive-ai-decisions-api">Read at OpenAI =E2=86=97</a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">05 &nbsp; TECHCRUNCH &n=
+bsp; / &nbsp; 2026-12-15</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">A new kind of cyberat=
+tack is targeting coding agents</h2>
+<p style=3D"margin:8px 0;color:#354744">Attackers are changing configuration =
+files that coding agents read at the start of each session. The same change c=
+an influence the agent again the next time it starts.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://techcrunch.com/2026/12/15/a-new-k=
+ind-of-cyberattack-is-targeting-coding-agents/">Read at TechCrunch =E2=86=97<=
+/a>
+</article>
+<article style=3D"border-top:1px solid #bdd1ca;padding:22px 0">
+<div style=3D"color:#067463;font:bold 12px monospace">06 &nbsp; GOOGLE CLOUD =
+&nbsp; / &nbsp; 2026-12-14</div>
+<h2 style=3D"font:bold 25px/1.18 Georgia;margin:12px 0">How Pyl.Tech automate=
+d its project delivery governance with the Gemini agent</h2>
+<p style=3D"margin:8px 0;color:#354744">Google Cloud reports that Pyl.Tech ca=
+ught budget and scope changes earlier with Gemini. Its engineering director e=
+stimates that automated delivery tracking saved eight hours a week.</p>
+<a style=3D"color:#006a59;font-weight:bold;font-size:14px" target=3D"_blank" =
+rel=3D"noopener noreferrer" href=3D"https://cloud.google.com/blog/products/ai=
+-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-=
+the-gemini-agent/">Read at Google Cloud =E2=86=97</a>
+</article>
+<footer style=3D"border-top:3px solid #163c35;padding-top:18px;font-size:12px=
+">DISPATCH &nbsp; / &nbsp; Simulated newsletter =C2=B7 No email was sent</foo=
+ter>
+</main></body></html>
+
+--===============4487220604618185495==--

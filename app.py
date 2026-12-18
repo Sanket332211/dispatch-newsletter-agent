@@ -1,0 +1,85 @@
+import base64
+import os
+from time import monotonic
+from threading import Lock
+from uuid import uuid4
+
+from flask import Flask, abort, render_template, request, send_from_directory, session
+from agent import GOAL, OUT, approve, run_newsletter_agent
+
+app = Flask(__name__)
+app.config.update(MAX_CONTENT_LENGTH=64000, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
+PUBLIC = os.getenv("DISPATCH_PUBLIC") == "1"
+app.secret_key = os.urandom(32)
+if PUBLIC:
+    app.config.update(TRUSTED_HOSTS=[os.environ.get("RENDER_EXTERNAL_HOSTNAME", "localhost")],
+                      SESSION_COOKIE_SECURE=True, SESSION_COOKIE_SAMESITE="Lax")
+pending = {}
+lock = Lock()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.after_request
+def protect(response):
+    response.headers.update({"Cache-Control": "no-store", "X-Frame-Options": "DENY",
+                             "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"})
+    return response
+
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    goal = request.form.get("goal", GOAL)
+    engine = request.form.get("engine", "demo" if PUBLIC else "gemini")
+    human = request.form.get("mode") == "human"
+    token = request.form.get("token")
+    result = error = downloads = None
+    owner = session.setdefault("owner", uuid4().hex)
+    if request.method == "POST":
+        expected = "https://" + request.host if PUBLIC else request.host_url.rstrip("/")
+        if request.headers.get("Origin", expected) != expected:
+            abort(403)
+        try:
+            if token:
+                with lock:
+                    entry = pending.get(token)
+                    if entry and entry[0] == owner and monotonic() < entry[1]:
+                        result = entry[2]
+                    if not result:
+                        raise ValueError("Draft expired or already approved. Generate a new issue.")
+                    goal, engine, human = result["goal"], result["engine"], True
+                    result = approve(result, request.form["subject"], request.form.getlist("summary"))
+                    del pending[token]
+            else:
+                if PUBLIC and engine == "gemini" and not request.form.get("gemini_key", "").strip():
+                    raise ValueError("Supply your own Gemini key or select the offline demo.")
+                result = run_newsletter_agent(goal, human, engine, gemini_key=request.form.get("gemini_key", ""))
+                if human:
+                    token = uuid4().hex
+                    with lock:
+                        if len(pending) >= 30:
+                            pending.pop(next(iter(pending)))
+                        pending[token] = (owner, monotonic() + 1800, result)
+        except (ValueError, OSError) as exc:
+            error = str(exc)
+    if PUBLIC and result and result.get("file"):
+        downloads = {
+            "html": base64.b64encode(result["html"].encode()).decode(),
+            "eml": base64.b64encode(result["mail_bytes"]).decode(),
+        }
+    return render_template("index.html", public=PUBLIC, downloads=downloads, goal=goal, engine=engine, human=human,
+                           token=token, result=result, error=error)
+
+
+@app.get("/outbox/<name>")
+def download(name):
+    if PUBLIC:
+        abort(404)
+    return send_from_directory(OUT, name, as_attachment=True)
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8765)

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{{ subject }}</title></head>
+<body style="background:#f3f2ed;margin:0;color:#172e2b;font:16px/1.6 Arial,sans-serif">
+<main style="max-width:640px;margin:auto;background:white;padding:5%">
+<div style="font:bold 12px monospace;letter-spacing:2px;color:#087564">◆ DISPATCH &nbsp; / &nbsp; {{ day }}</div>
+<h1 style="font: bold 44px/1.05 Georgia;margin:22px 0 10px">The Agent Weekly</h1>
+<div style="font:13px Arial;color:#526963;padding-bottom:24px">{{ stories|length }} stories · AI agents{% if engine=='demo' %} · Sample edition{% elif approved %} · Editor reviewed{% elif engine=='live' %} · Publisher excerpts{% endif %}{% if extended %} · 14-day edition{% endif %}</div>
+{% for r in stories %}
+<article style="border-top:1px solid #bdd1ca;padding:22px 0">
+<div style="color:#067463;font:bold 12px monospace">0{{loop.index}} &nbsp; {{ r.source|upper }} &nbsp; / &nbsp; {{ r.date }}</div>
+<h2 style="font:bold 25px/1.18 Georgia;margin:12px 0">{{ r.title }}</h2>
+<p style="margin:8px 0;color:#354744">{{ r.summary }}</p>
+<a style="color:#006a59;font-weight:bold;font-size:14px" target="_blank" rel="noopener noreferrer" href="{{ r.url }}">Read at {{ r.source }} ↗</a>
+</article>{% endfor %}
+<footer style="border-top:3px solid #163c35;padding-top:18px;font-size:12px">DISPATCH &nbsp; / &nbsp; Simulated newsletter · No email was sent</footer>
+</main></body></html>

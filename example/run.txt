@@ -1,0 +1,12 @@
+18 December 2026 | Live RSS with editorial approval
+Create a weekly newsletter on latest AI agent news and send it to our subscribers.
+
+Plan · Balance AI agent releases, practical uses and safety for a technical audience.
+Research · 148 records → 18 candidates in 7 days
+Writing · First draft
+Review · Broaden publisher coverage and vary the opening stories.
+Writing · Revised draft
+Review · Checks passed
+Approval · Waiting for editor
+Approval · Editor approved
+Output · Simulated delivery saved
